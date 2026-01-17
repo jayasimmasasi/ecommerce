@@ -1,0 +1,126 @@
+mongodb notes 
+
+query api using connect with mongodb url
+
+creating db
+
+creating collection
+
+inserting data insertOne() and insertMany()
+
+finding data findOne()-> first match and find() all records and pass data to filter objects
+
+projection only required datas find({},{title:1,date:1}) 1 to include field 0 to exclude field cant do at the same time except using id 
+
+update specify field in the document using this updateOne( { title: "Post Title 1" }, { $set: { likes: 2 } } ) will update the 1st matching document
+
+{upsert:true} if no data found
+
+updates all document updateMany({}, { $inc: { likes: 1 } })
+
+delete 1st matching document deleteOne({ title: "Post Title 5" })
+
+delete all matching document deleteMany({ category: "Technology" })
+
+$eq: Values are equal
+$ne: Values are not equal
+$gt: Value is greater than another value
+$gte: Value is greater than or equal to another value
+$lt: Value is less than another value
+$lte: Value is less than or equal to another value
+$in: Value is matched within an array
+
+$and: Returns documents where both queries match
+$or: Returns documents where either query matches
+$nor: Returns documents where both queries fail to match
+$not: Returns documents where the query does not match
+
+$regex: Allows the use of regular expressions when evaluating field values
+$text: Performs a text search
+$where: Uses a JavaScript expression to match documents
+
+update operators
+$currentDate: Sets the field value to the current date
+$inc: Increments the field value
+$rename: Renames the field
+$set: Sets the value of a field
+$unset: Removes the field from the document
+$addToSet: Adds distinct elements to an array
+$pop: Removes the first or last element of an array
+$pull: Removes all elements from an array that match the query
+$push: Adds an element to an array
+
+mongodb aggregations 
+indexing /searching
+mongoose methods and concepts 
+schema validations 
+middleware
+
+the above listed things are my current learnings of mongodb explain me everything with the code of db and also list me the methods in topics which i have not also like methods or operators and also list me the concepts which i have not covered yet I'm in learning path i need to understand clearly
+
+
+crud related data
+
+http://localhost:5000/
+
+{
+    "name":"prod 1",
+    "description":"prod 1 description",
+    "price":"2000",
+    "stock":10
+}
+
+"user": {
+        "id": "6960fecc611f8c52fa2c7fa1",
+        "name": "Jayasimma",
+        "email": "jayasimma2580@gmail.com",
+        "role": "admin",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTYwZmVjYzYxMWY4YzUyZmEyYzdmYTEiLCJpYXQiOjE3NjgwNDk1OTMsImV4cCI6MTc2ODEzNTk5M30.jkX1xXZaq_f6V-Jy4iN_p5-6mKDKlg1A-YgjldGtWtY"
+    }
+
+"user": {
+        "id": "696252e6ab1da947936354a9",
+        "name": "user1",
+        "email": "user1@gmail.com",
+        "role": "user",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTYyNTJlNmFiMWRhOTQ3OTM2MzU0YTkiLCJpYXQiOjE3NjgwNTE0MzAsImV4cCI6MTc2ODEzNzgzMH0.Z5KrAPWhqrJY6WSUoSRqKlRHMYNkMj8QC_kjUATlWo0"
+    }
+
+"user": {
+        "id": "69625306ab1da947936354ac",
+        "name": "user2",
+        "email": "user2@gmail.com",
+        "role": "user",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTYyNTMwNmFiMWRhOTQ3OTM2MzU0YWMiLCJpYXQiOjE3NjgwNTE0NjIsImV4cCI6MTc2ODEzNzg2Mn0.uvC79yZS_Bs7gu1k6sjT7Sc_AUDnoPSAJQ5RSgUdwF4"
+    }
+
+{
+    "name": "prod 1",
+    "description": "prod 1 description",
+    "price": 2000,
+    "stock": 10,
+    "_id": "69624c03bc61e7664024e2b1",
+    "createdAt": "2026-01-10T12:54:27.727Z",
+    "updatedAt": "2026-01-10T12:54:27.727Z",
+    "__v": 0
+}
+{
+    "name": "prod 2",
+    "description": "prod 2 description",
+    "price": 2000,
+    "stock": 10,
+    "_id": "69625357ab1da947936354b1",
+    "createdAt": "2026-01-10T13:25:43.196Z",
+    "updatedAt": "2026-01-10T13:25:43.196Z",
+    "__v": 0
+}
+{
+    "_id": "69625369ab1da947936354b4",
+    "name": "prod 3",
+    "description": "prod 3 description",
+    "price": 2000,
+    "stock": 10,
+    "createdAt": "2026-01-10T13:26:01.841Z",
+    "updatedAt": "2026-01-10T13:26:19.300Z",
+    "__v": 0
+}
